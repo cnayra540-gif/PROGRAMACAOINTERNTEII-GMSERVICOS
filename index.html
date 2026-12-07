@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GM Serviços | Acesso Administrativo</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="login-body">
+    <main class="login-card">
+        <div class="brand brand-center"><span class="brand-mark">GM</span><span>GM Serviços</span></div>
+        <p class="eyebrow">ÁREA RESTRITA</p>
+        <h1>Acesso administrativo</h1>
+        <p class="muted login-description">Entre para gerenciar as vagas, categorias e empresas cadastradas.</p>
+
+        <div class="demo-box">
+            <strong>Acesso demonstrativo</strong>
+            <span>Usuário: <b>admin</b></span>
+            <span>Senha: <b>gm2026</b></span>
+        </div>
+
+        <form id="login-form">
+            <div class="field">
+                <label for="username">Usuário</label>
+                <input type="text" id="username" autocomplete="username" required>
+            </div>
+            <div class="field">
+                <label for="password">Senha</label>
+                <input type="password" id="password" autocomplete="current-password" required>
+            </div>
+            <p id="login-error" class="feedback error" role="alert"></p>
+            <button class="btn btn-primary btn-full" type="submit">Entrar no painel</button>
+        </form>
+        <p class="login-foot">Painel administrativo · Protótipo acadêmico</p>
+    </main>
+    <script src="js/login.js"></script>
+</body>
+</html>

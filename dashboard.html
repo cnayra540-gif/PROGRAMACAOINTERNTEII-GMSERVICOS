@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GM Serviços | Painel Administrativo</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body class="dashboard-body">
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-mark">GM</span>
+                <div><strong>GM Serviços</strong><small>Painel administrativo</small></div>
+            </div>
+
+            <p class="menu-caption">GERENCIAMENTO</p>
+            <nav class="side-nav">
+                <a href="#" class="menu-item active" data-panel="vagas"><i class="ph ph-briefcase"></i> Vagas</a>
+                <a href="#" class="menu-item" data-panel="categorias"><i class="ph ph-squares-four"></i> Categorias</a>
+                <a href="#" class="menu-item" data-panel="empresas"><i class="ph ph-buildings"></i> Empresas</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-user"><span class="avatar">A</span><div><strong>Administrador</strong><small>Acesso demonstrativo</small></div></div>
+                <button id="logout" class="logout-button"><i class="ph ph-sign-out"></i> Sair do painel</button>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header class="topbar">
+                <div><span class="eyebrow">ADMINISTRAÇÃO</span><h1 id="page-title">Gerenciar vagas</h1></div>
+                <span class="status-pill"><span></span> Painel local</span>
+            </header>
+
+            <div id="global-feedback" class="feedback" role="status"></div>
+
+            <section class="stats-grid">
+                <article class="stat-card"><span class="stat-icon blue"><i class="ph ph-briefcase"></i></span><div><small>Vagas cadastradas</small><strong id="stat-vagas">0</strong></div></article>
+                <article class="stat-card"><span class="stat-icon orange"><i class="ph ph-squares-four"></i></span><div><small>Categorias</small><strong id="stat-categorias">0</strong></div></article>
+                <article class="stat-card"><span class="stat-icon green"><i class="ph ph-buildings"></i></span><div><small>Empresas</small><strong id="stat-empresas">0</strong></div></article>
+            </section>
+
+            <!-- PAINEL VAGAS -->
+            <section id="panel-vagas" class="panel active">
+                <div class="section-heading"><div><h2>Vagas de emprego</h2><p>Cadastre e mantenha as oportunidades publicadas.</p></div></div>
+                <div class="form-card">
+                    <div class="form-card-heading"><div><span class="heading-icon"><i class="ph ph-plus-circle"></i></span><div><h3 id="vaga-form-title">Nova vaga</h3><p>Preencha os dados da oportunidade.</p></div></div></div>
+                    <form id="vaga-form">
+                        <input type="hidden" id="vaga-id">
+                        <div class="form-grid">
+                            <div class="field span-2"><label for="vaga-titulo">Título da vaga *</label><input id="vaga-titulo" maxlength="150" placeholder="Ex.: Auxiliar Administrativo" required></div>
+                            <div class="field"><label for="vaga-categoria">Categoria *</label><select id="vaga-categoria" required><option value="">Selecione uma categoria</option></select></div>
+                            <div class="field"><label for="vaga-empresa">Empresa *</label><select id="vaga-empresa" required><option value="">Selecione uma empresa</option></select></div>
+                            <div class="field"><label for="vaga-tipo">Tipo de contrato *</label><select id="vaga-tipo" required><option value="">Selecione</option><option>CLT</option><option>Temporário</option><option>Estágio</option><option>Jovem aprendiz</option></select></div>
+                            <div class="field span-2"><label for="vaga-descricao">Descrição *</label><textarea id="vaga-descricao" rows="3" placeholder="Descreva as atividades da vaga." required></textarea></div>
+                            <div class="field span-2"><label for="vaga-requisitos">Requisitos *</label><textarea id="vaga-requisitos" rows="3" placeholder="Informe os requisitos necessários." required></textarea></div>
+                        </div>
+                        <label class="check-line"><input type="checkbox" id="vaga-pcd"> Vaga também aberta a pessoas com deficiência (PcD)</label>
+                        <div class="form-actions"><button class="btn btn-primary" id="vaga-submit" type="submit"><i class="ph ph-floppy-disk"></i> Publicar vaga</button><button class="btn btn-light" id="vaga-cancel" type="button" hidden>Cancelar edição</button></div>
+                    </form>
+                </div>
+
+                <div class="table-card">
+                    <div class="table-heading"><div><h3>Vagas cadastradas</h3><p>Registros armazenados no banco de dados.</p></div><span class="record-count" id="count-vagas">0 registros</span></div>
+                    <div class="table-wrap"><table class="data-table"><thead><tr><th>Vaga</th><th>Categoria</th><th>Empresa</th><th>Contrato</th><th>PcD</th><th>Ações</th></tr></thead><tbody id="tbody-vagas"></tbody></table></div>
+                </div>
+            </section>
+
+            <!-- PAINEL CATEGORIAS -->
+            <section id="panel-categorias" class="panel">
+                <div class="section-heading"><div><h2>Categorias profissionais</h2><p>Organize as vagas por área de atuação.</p></div></div>
+                <div class="form-card compact-card">
+                    <div class="form-card-heading"><div><span class="heading-icon"><i class="ph ph-plus-circle"></i></span><div><h3 id="categoria-form-title">Nova categoria</h3><p>Adicione uma área profissional.</p></div></div></div>
+                    <form id="categoria-form" class="inline-form"><input type="hidden" id="categoria-id"><div class="field"><label for="categoria-nome">Nome da categoria *</label><input id="categoria-nome" maxlength="100" placeholder="Ex.: Administrativo" required></div><div class="form-actions"><button class="btn btn-primary" id="categoria-submit" type="submit">Cadastrar categoria</button><button class="btn btn-light" id="categoria-cancel" type="button" hidden>Cancelar</button></div></form>
+                </div>
+                <div class="table-card"><div class="table-heading"><div><h3>Categorias cadastradas</h3><p>Lista de áreas profissionais.</p></div><span class="record-count" id="count-categorias">0 registros</span></div><div class="table-wrap"><table class="data-table"><thead><tr><th>ID</th><th>Nome</th><th>Ações</th></tr></thead><tbody id="tbody-categorias"></tbody></table></div></div>
+            </section>
+
+            <!-- PAINEL EMPRESAS -->
+            <section id="panel-empresas" class="panel">
+                <div class="section-heading"><div><h2>Empresas</h2><p>Gerencie as empresas responsáveis pelas oportunidades.</p></div></div>
+                <div class="form-card">
+                    <div class="form-card-heading"><div><span class="heading-icon"><i class="ph ph-plus-circle"></i></span><div><h3 id="empresa-form-title">Nova empresa</h3><p>Cadastre uma empresa para associar às vagas.</p></div></div></div>
+                    <form id="empresa-form">
+                        <input type="hidden" id="empresa-id">
+                        <div class="form-grid">
+                            <div class="field"><label for="empresa-nome">Nome da empresa *</label><input id="empresa-nome" maxlength="150" required></div>
+                            <div class="field"><label for="empresa-cidade">Cidade</label><input id="empresa-cidade" maxlength="100"></div>
+                            <div class="field span-2"><label for="empresa-email">E-mail</label><input id="empresa-email" type="email" maxlength="150"></div>
+                        </div>
+                        <div class="form-actions"><button class="btn btn-primary" id="empresa-submit" type="submit"><i class="ph ph-floppy-disk"></i> Cadastrar empresa</button><button class="btn btn-light" id="empresa-cancel" type="button" hidden>Cancelar edição</button></div>
+                    </form>
+                </div>
+                <div class="table-card"><div class="table-heading"><div><h3>Empresas cadastradas</h3><p>Empresas disponíveis para publicação de vagas.</p></div><span class="record-count" id="count-empresas">0 registros</span></div><div class="table-wrap"><table class="data-table"><thead><tr><th>ID</th><th>Empresa</th><th>Cidade</th><th>E-mail</th><th>Ações</th></tr></thead><tbody id="tbody-empresas"></tbody></table></div></div>
+            </section>
+            <footer class="dashboard-footer">GM Serviços · Sistema de gerenciamento de vagas</footer>
+        </main>
+    </div>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
